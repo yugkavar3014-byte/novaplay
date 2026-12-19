@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "web/**",
+      "maxDuration": 15
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "buildCommand": "mkdir -p .vercel-static && touch .vercel-static/.keep",
+  "outputDirectory": ".vercel-static",
+  "installCommand": "npm ci --omit=dev"
+}
